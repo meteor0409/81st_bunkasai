@@ -1,0 +1,229 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>第81回修猷大文化祭特設HP</title>
+    <meta name="description" content="第81回修猷大文化会の特設ホームページです。">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+
+<body>
+    <header>
+        <p>第81回修猷大文化祭特設HP</p>
+    </header>
+    <main>
+        <div class="top">
+            <div class="countdown">
+                <div class="countdown-container">
+                    <p class="countdown-container-text">大文化祭まで</p>
+                    <div class="time-container">
+                        <p class="time-container-text">あと</p>
+                        <p class="time"><span id="day"></span>日</p>
+                    </div>
+                </div>
+                <script>
+                    const container = document.querySelector(".countdown-container");
+                    const day = document.getElementById("day");
+                    const hour = document.getElementById("hour");
+
+                    function countdown() {
+                        const now = new Date(); // 現在時刻を取得
+                        const target = new Date(2027, 3, 20, 10, 0, 0); // 2026年9月5日 8:00
+                        const diff = target.getTime() - now.getTime(); // 時間の差を取得（ミリ秒）
+
+                        if (diff <= 0) {
+                            // 目標日を過ぎたら非表示にする
+                            container.style.display = "none";
+                            return;
+                        }
+
+                        // ミリ秒から単位を計算
+                        const calcDay = Math.floor(diff / 1000 / 60 / 60 / 24);
+                        const calcHour = Math.floor(diff / 1000 / 60 / 60) % 24;
+
+                        // 表示（時間のみ2桁表示）
+                        day.innerHTML = calcDay;
+                        hour.innerHTML = calcHour < 10 ? '0' + calcHour : calcHour;
+                    }
+
+                    countdown();
+                    setInterval(countdown, 1000 * 60); // 1分ごとに更新
+                </script>
+            </div>
+            <div class="rokkousei">
+                <img src="./images/r08_bunka_001_rokkousei.png">
+            </div>
+            <div class="top-daiji">
+                <img src="">
+            </div>
+        </div>
+    </main>
+    <footer>
+    </footer>
+</body>
+<style>
+    header {
+        background-color: #F7FCFE;
+        padding: 10px;
+        height: 60px;
+    }
+
+    .top {
+        display: flex;
+    }
+
+    .countdown {
+        width: calc(100%/3);
+    }
+
+    .countdown-container {
+        writing-mode: vertical-rl;
+        display: block;
+        margin: 0 auto;
+        font-size: 1.5
+        rem;
+    }
+
+    .countdown span {
+        text-combine-upright: all;
+    }
+
+    .rokkousei {
+        width: calc(100%/3);
+    }
+
+    .top-daiji {
+        width: calc(100%/3);
+    }
+
+
+    /* ここからリセットcss  */
+
+    *,
+    ::before,
+    ::after {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    ul,
+    ol {
+        list-style: none !important;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    body {
+        font-family: sans-serif;
+        font-size: 16px;
+        color: #000000;
+        line-height: 1.5;
+        background-color: #ffffff;
+        overscroll-behavior: none;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+
+    .l-header--container {
+        display: none;
+    }
+
+    .l-body__top {
+        display: none;
+    }
+
+    .l-body-sub {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    .l-footer--container {
+        display: none;
+    }
+
+    .l-body-main__data {
+        display: none;
+    }
+
+    .l-header {
+        display: none;
+    }
+
+    .u-btn__page {
+        display: none;
+    }
+
+    .l-body contents {
+        margin: 0;
+        max-width: 100% !important;
+    }
+
+    #l-body {
+        max-width: 100% !important;
+    }
+
+    #main {
+        margin: 0;
+    }
+
+    main {
+        margin: 0;
+    }
+
+    .l-body {
+        margin: 0;
+        width: 100%;
+    }
+
+    html {
+        margin-top: 0 !important;
+    }
+
+    .l-body-main {
+        width: 100% !important;
+    }
+
+    .l-body__container {
+        display: block;
+    }
+
+    #content {
+        width: 100vw;
+        overflow: hidden;
+        font-family: "Noto Serif JP", serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    @media (min-width: 992px) {
+        main {
+            margin: 0;
+        }
+    }
+
+    .l-body-main__body a {
+        text-decoration: none;
+    }
+
+    .wp-block-columns {
+        margin-bottom: 0;
+    }
+
+    .contents .l-body-main__container>div {
+        margin-bottom: 0;
+    }
+</style>
+
+</html>
