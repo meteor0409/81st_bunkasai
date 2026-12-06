@@ -80,7 +80,9 @@
                                 <img src="">
                             </div>
                             <div class="slogan-setsumei">
-                                修猷生活は、修猷生が自ら彩っていくものだ。大文化祭も同様で、修猷生一人ひとりが好きなものを突き 詰め、それが企画としてあらわれてこそ、修猷大文化祭は出来上がる。私たち修猷生一人ひとりが色とりどりの「好き」を発揮し、認め合い、それを組み合わせていくことで、今年の修猷生にしかできない第 81 回修猷大文化祭を創り上げ、修猷生活を彩っていく。
+                                修猷生活は、修猷生が自ら彩っていくものだ。大文化祭も同様で、修猷生一人ひとりが好きなものを突き
+                                詰め、それが企画としてあらわれてこそ、修猷大文化祭は出来上がる。私たち修猷生一人ひとりが色とりどりの「好き」を発揮し、認め合い、それを組み合わせていくことで、今年の修猷生にしかできない第
+                                81 回修猷大文化祭を創り上げ、修猷生活を彩っていく。
                             </div>
                         </div>
                         <div class="menu-top">
@@ -219,6 +221,19 @@
         </script>
     </main>
     <footer>
+        <div>
+            第81回修猷大文化祭特設HP
+        </div>
+        <div>
+            ©第79回修猷大運動会運営委員会広報部署
+        </div>
+        <div>
+            福岡県立修猷館高等学校<br>
+            〒814-8510 福岡県福岡市早良区西新6丁目1-10
+        </div>
+        <div>
+            <a href="https://shuyu.fku.ed.jp">学校HPはこちら</a>
+        </div>
     </footer>
 </body>
 <style>
@@ -394,20 +409,23 @@
         border-radius: 0 0 8px 8px;
         background: #fff;
         color: black;
-        border: transparent;
+        border: 1px solid transparent;
         padding: 0 20px;
-        line-height: 0;
+        max-height: 0;
+        overflow: hidden;
         opacity: 0;
-        transition: line-height 0.4s, padding 0.4s, opacity 0.4s;
+        /* line-height のアニメーションも削除 */
+        transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
     }
 
     .Accordion_body.is-open {
         padding: 20px;
-        line-height: 1.5;
         opacity: 1;
         border: 1px solid lightblue;
-
+        max-height: 500px;
+        /* line-height: 1.5; も不要（ブラウザ標準や親要素の継承でOK） */
     }
+
 
 
     .Accordion_item:not(:first-child) {
@@ -432,6 +450,13 @@
         border: 2px solid;
         border-radius: 7px;
         padding: 3px;
+    }
+
+    footer {
+        background-color: rgb(55, 50, 50);
+        color: white;
+        text-align: center;
+        padding: 20px;
     }
 
     /* ここからリセットcss  */
