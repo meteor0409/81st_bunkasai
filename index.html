@@ -128,9 +128,32 @@
                 <li class="Accordion_item">
                     <button class="Accordion_head js-ac" id="top_tenji">展示企画</button>
                     <div class="Accordion_body">
-                        <p>
-                            テキストテキストテキストテキスト
-                        </p>
+                        <div class="sort-box">
+                            絞り込みの枠をここに入れる
+                        </div>
+                        <div class="class-container">
+                            <div class="class-box">
+                                <div class="class-top">
+                                    <div class="class-varies">
+                                        展示・体験
+                                    </div>
+                                    <div class="class-title">
+                                        ピタゴラス医ッ師
+                                    </div>
+                                    <div class="class-name">
+                                        1-1
+                                    </div>
+                                </div>
+                                <div class="class-setsumei">
+                                    <div class="class-image">
+                                        <img src="./images/r07_bunka_024_2-6.png">
+                                    </div>
+                                    <div class="class-setsumei">
+                                        インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="menu-top">
                             <a href="#top_tenji">メニューのトップに戻る</a>
                         </div>
@@ -422,7 +445,7 @@
         padding: 20px;
         opacity: 1;
         border: 1px solid lightblue;
-        max-height: 500px;
+        max-height: 3000000000000px; /* ギリギリを攻めるのが面倒なので明らかに過剰な数字にしておく */
         /* line-height: 1.5; も不要（ブラウザ標準や親要素の継承でOK） */
     }
 
@@ -450,6 +473,15 @@
         border: 2px solid;
         border-radius: 7px;
         padding: 3px;
+    }
+
+    .class-box {
+        border: 2px solid ;
+        padding: 3px;
+    }
+
+    .class-top {
+        display: flex;
     }
 
     footer {
