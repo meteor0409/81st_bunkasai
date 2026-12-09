@@ -11,6 +11,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@100..900&family=Sawarabi+Gothic&display=swap"
         rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -128,11 +130,111 @@
                 <li class="Accordion_item">
                     <button class="Accordion_head js-ac" id="top_tenji">展示企画</button>
                     <div class="Accordion_body">
-                        <div class="sort-box">
-                            絞り込みの枠をここに入れる
+                        <div id="select">
+                            <!-- 絞り込まない（全表示）ボタン -->
+                            <label class="selected"><input type="radio" id="all" checked="checked">絞り込まない</label>
+
+                            <!-- 絞込みに使うタグをidとして指定します -->
+                            <label><input type="checkbox" id="2f" class="sort">2階</label>
+                            <label><input type="checkbox" id="3f" class="sort">3階</label>
+                            <label><input type="checkbox" id="4f" class="sort">4階</label>
+                            <label><input type="checkbox" id="5f" class="sort">5階</label>
+                            <label><input type="checkbox" id="north" class="sort">北棟</label>
+                            <label><input type="checkbox" id="south" class="sort">南棟</label>
+                            <label><input type="checkbox" id="grade1" class="sort">1年生</label>
+                            <label><input type="checkbox" id="grade2" class="sort">2年生</label>
+                            <label><input type="checkbox" id="club" class="sort">部活動</label>
+                            <label><input type="checkbox" id="volunteer" class="sort">展示有志</label>
                         </div>
-                        <div class="class-container">
-                            <div class="class-box">
+                        <script>
+
+                            $(function () {
+
+                                // 検索条件のグループ
+                                var filterGroups = [
+                                    ['2f', '3f', '4f', '5f'],
+                                    ['north', 'south'],
+                                    ['grade1', 'grade2', 'club', 'volunteer']
+                                ];
+
+                                var $items = $('#result .class-box');
+                                var $all = $('#all');
+                                var $sort = $('#select input.sort');
+
+                                // 全件表示
+                                function showAll() {
+                                    $items.show();
+
+                                    $sort.prop('checked', false);
+                                    $sort.parent().removeClass('selected');
+
+                                    $all.prop('checked', true);
+                                    $all.parent().addClass('selected');
+                                }
+
+                                // 絞り込み処理
+                                function filterItems() {
+
+                                    // 各グループの選択条件を取得
+                                    var selectedGroups = filterGroups.map(function (group) {
+                                        return group.filter(function (tag) {
+                                            return $('#' + tag).prop('checked');
+                                        });
+                                    });
+
+                                    // OR検索をグループ内で行い、AND検索をグループ間で行う
+                                    $items.each(function () {
+
+                                        var $item = $(this);
+
+                                        var matched = selectedGroups.every(function (group) {
+
+                                            // グループ内に選択がなければ条件なし
+                                            if (group.length === 0) {
+                                                return true;
+                                            }
+
+                                            // いずれかの条件に一致すればOK
+                                            return group.some(function (tag) {
+                                                return $item.hasClass(tag);
+                                            });
+
+                                        });
+
+                                        $item.toggle(matched);
+                                    });
+
+                                    // 何か1つでも選択されているか
+                                    var hasSelection = selectedGroups.some(function (group) {
+                                        return group.length > 0;
+                                    });
+
+                                    // 全件表示ボタンの状態
+                                    $all.prop('checked', !hasSelection);
+                                    $all.parent().toggleClass('selected', !hasSelection);
+                                }
+
+                                // 全件表示ボタン
+                                $all.on('change', function () {
+                                    showAll();
+                                });
+
+                                // チェックボックス
+                                $sort.on('change', function () {
+
+                                    $(this).parent().toggleClass('selected', this.checked);
+
+                                    filterItems();
+                                });
+
+                                // 初期状態
+                                showAll();
+
+                            });
+
+                        </script>
+                        <div class="class-container" id="result">
+                            <div class="class-box 4f north">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -154,13 +256,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            北棟4階 1-1教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f north">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -182,13 +284,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            北棟4階 1-2教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f north">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -210,13 +312,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            北棟4階 1-3教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f north">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -244,7 +346,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f north">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -266,13 +368,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            北棟4階 1-5教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -294,13 +396,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-6教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -322,13 +424,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-7教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -350,13 +452,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-8教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -378,13 +480,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-9教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box 4f south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -406,13 +508,13 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-10教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
                                 </div>
                             </div>
-                            <div class="class-box">
+                            <div class="class-box south">
                                 <div class="class-top">
                                     <div class="class-title-box">
                                         <div class="class-varies">
@@ -434,7 +536,7 @@
                                     </div>
                                     <div class="class-setsumei">
                                         <span class="place">
-                                            北棟4階 1-4教室
+                                            南棟4階 1-11教室
                                         </span>
                                         インフルエンザの感染から回復まで、体内の攻防をピタゴラ装置で再現。驚きの連鎖で知る生体防御の仕組みをぜひご体感ください！
                                     </div>
@@ -1212,6 +1314,10 @@
         padding: 3px;
     }
 
+    .class-box.hidden {
+        display: none !important;
+    }
+
     .class-box {
         border: 2px solid;
         margin: 0 auto;
@@ -1237,7 +1343,7 @@
 
     .class-title-box {
         border-bottom: 2px solid #000000;
-        padding-right: 5px;        
+        padding-right: 5px;
         padding: 5px 0 0 5px;
     }
 
